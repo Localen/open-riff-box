@@ -7,7 +7,7 @@ void AnalogDelay::prepare(double sampleRate, int samplesPerBlock)
 {
     currentSampleRate = sampleRate;
 
-    int minSize = static_cast<int>(std::ceil(0.4 * sampleRate)) + 1;
+    int minSize = static_cast<int>(std::ceil(1 * sampleRate)) + 1;
     delayBufferSize = 1;
     while (delayBufferSize < minSize)
         delayBufferSize <<= 1;
@@ -42,7 +42,7 @@ void AnalogDelay::prepare(double sampleRate, int samplesPerBlock)
         *dcBlocker[ch].coefficients = *juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRate, 5.0f);
     }
 
-    float defaultTimeMs = 20.0f * std::pow(20.0f, timeParam);
+    float defaultTimeMs = 20.0f * std::pow(50.0f, timeParam);
     updateClockTrackingFilters(defaultTimeMs);
     updateFeedbackLPF();
 
@@ -50,7 +50,7 @@ void AnalogDelay::prepare(double sampleRate, int samplesPerBlock)
     intensitySmoothed.reset(sampleRate, 0.02);
     echoSmoothed.reset(sampleRate, 0.02);
 
-    float initTimeMs = 20.0f * std::pow(20.0f, timeParam);
+    float initTimeMs = 20.0f * std::pow(50.0f, timeParam);
     float initTimeSamples = initTimeMs * 0.001f * static_cast<float>(sampleRate);
     timeSmoothed.setCurrentAndTargetValue(initTimeSamples);
     intensitySmoothed.setCurrentAndTargetValue(intensityParam * 0.95f);
@@ -97,7 +97,7 @@ void AnalogDelay::process(juce::AudioBuffer<float>& buffer)
     const int numChannels = buffer.getNumChannels();
     if (numSamples == 0 || numChannels == 0) return;
 
-    float targetTimeMs = 20.0f * std::pow(20.0f, timeParam);
+    float targetTimeMs = 20.0f * std::pow(50.0f, timeParam);
     updateClockTrackingFilters(targetTimeMs);
     updateFeedbackLPF();
 
