@@ -5,7 +5,7 @@
 DelayPanel::DelayPanel(AnalogDelay& delay)
     : delayRef(delay)
 {
-    setupKnob(timeKnob,      timeLabel,      "Time",      0.0, 1.0, 0.01);
+    setupKnob(timeKnob,      timeLabel,      "Time",      0.0, 1.0, 0.001);
     setupKnob(intensityKnob, intensityLabel, "Intensity", 0.0, 1.0, 0.01);
     setupKnob(echoKnob,      echoLabel,      "Echo",      0.0, 1.0, 0.01);
     setupKnob(modDepthKnob,  modDepthLabel,  "Mod",       0.0, 1.0, 0.01);
@@ -27,13 +27,13 @@ DelayPanel::DelayPanel(AnalogDelay& delay)
 
     // Time slider: display in ms (logarithmic: 20ms at 0, 400ms at 1)
     timeKnob.textFromValueFunction = [](double v) {
-        int ms = juce::roundToInt(20.0 * std::pow(20.0, v));
+        int ms = juce::roundToInt(20.0 * std::pow(50.0, v));
         return juce::String(ms) + "ms";
     };
     timeKnob.valueFromTextFunction = [](const juce::String& text) {
         double ms = text.trimCharactersAtEnd("ms").getDoubleValue();
         if (ms <= 20.0) return 0.0;
-        return std::log(ms / 20.0) / std::log(20.0);
+        return std::log(ms / 20.0) / std::log(50.0);
     };
 
     timeKnob.onValueChange = [this] {
